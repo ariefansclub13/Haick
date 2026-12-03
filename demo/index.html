@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAICK — Demo Interaktif</title>
+<style>
+  :root { --bg:#0b1220; --card:#111c30; --card2:#0e1830; --text:#e8eef7; --muted:#9fb0c7;
+          --accent:#22d3ee; --accent2:#fbbf24; --green:#34d399; --red:#f87171; --line:#22304d; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+         background:var(--bg); color:var(--text); line-height:1.55; }
+  header { padding:32px 20px 8px; max-width:1060px; margin:0 auto; }
+  header h1 { margin:0 0 6px; font-size:30px; letter-spacing:.5px; }
+  header h1 span { color:var(--accent); }
+  header p { color:var(--muted); margin:4px 0; max-width:820px; }
+  .wrap { max-width:1060px; margin:0 auto; padding:12px 20px 48px; }
+  nav { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 20px; }
+  nav a { color:var(--accent); text-decoration:none; border:1px solid var(--line);
+          padding:7px 12px; border-radius:999px; font-size:13px; background:var(--card); }
+  nav a:hover { border-color:var(--accent); }
+  section.panel { background:var(--card); border:1px solid var(--line); border-radius:14px;
+                  padding:20px; margin:0 0 22px; }
+  section.panel h2 { margin:0 0 4px; font-size:21px; }
+  section.panel h2 .tag { font-size:12px; color:#0b1220; background:var(--accent);
+                          border-radius:999px; padding:2px 9px; vertical-align:middle; margin-left:6px; }
+  .desc { color:var(--muted); margin:4px 0 16px; }
+  .controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+  .ctl label { display:block; font-size:13px; color:var(--muted); margin-bottom:5px; }
+  .ctl label b { color:var(--text); font-size:15px; }
+  .ctl input[type=range] { width:100%; accent-color:var(--accent); }
+  .seg { display:flex; gap:8px; flex-wrap:wrap; }
+  .seg button { background:var(--card2); color:var(--text); border:1px solid var(--line);
+                border-radius:999px; padding:8px 16px; cursor:pointer; font-size:14px; }
+  .seg button.on { background:var(--accent); color:#0b1220; border-color:var(--accent); font-weight:700; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin:16px 0; }
+  .stat { background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:12px; }
+  .stat .k { font-size:12px; color:var(--muted); }
+  .stat .v { font-size:20px; font-weight:700; margin-top:2px; word-break:break-word; }
+  .stat .v small { font-size:13px; color:var(--muted); font-weight:400; }
+  .stat .v.neg { color:var(--red); }
+  .stat .v.pos { color:var(--green); }
+  canvas { width:100%; height:auto; background:#0a1424; border:1px solid var(--line);
+           border-radius:10px; display:block; margin:10px 0; }
+  .formula { background:#0a1424; border:1px dashed var(--line); border-radius:10px;
+             padding:12px 14px; font-size:13px; color:var(--muted); }
+  .formula code { color:var(--accent2); }
+  .formula b { color:var(--text); }
+  table { width:100%; border-collapse:collapse; font-size:14px; margin:10px 0; }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.4px; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  th.num { text-align:right; }
+  .note { background:#1a1206; border:1px solid #574105; color:#fcd34d; border-radius:10px;
+          padding:12px 14px; font-size:13px; margin:16px 0; }
+  footer { color:var(--muted); font-size:13px; border-top:1px solid var(--line);
+           padding-top:16px; margin-top:8px; }
+  @media (max-width:560px){ header h1{font-size:24px;} section.panel{padding:14px;} }
+</style>
+</head>
+<body>
+<header>
+  <h1>HAICK <span>— Demo Interaktif</span></h1>
+  <p>Coba langsung tiga simulasi HAICK di browser, tanpa install apa pun.
+     Geser slider-nya dan angkanya dihitung ulang saat itu juga dengan rumus yang sama
+     seperti script Python aslinya.</p>
+  <p>Model contoh dengan data sintetis — bukan bukti teknologi nyata bisa dibuat.</p>
+  <nav>
+    <a href="#warp">1 · Warp Drive</a>
+    <a href="#fm">2 · Force Multiplier</a>
+    <a href="#civ">3 · Peradaban 20 Tahun</a>
+  </nav>
+</header>
+<div class="wrap">
+
+<!-- ================= PANEL 1: WARP DRIVE ================= -->
+<section class="panel" id="warp">
+  <h2>1 · Warp Drive Alcubierre <span class="tag">1994</span></h2>
+  <p class="desc">Bubble warp yang mengerutkan ruang di depan dan mengembangkannya di belakang.
+     Kapal diam di dalam bubble, bubble-nya yang bergerak.</p>
+  <div class="controls">
+    <div class="ctl">
+      <label>Radius bubble R: <b id="warpRVal">100 m</b></label>
+      <input type="range" id="warpR" min="10" max="200" step="5" value="100">
+    </div>
+    <div class="ctl">
+      <label>Ketebalan dinding &sigma;: <b id="warpSigmaVal">0,05 /m</b></label>
+      <input type="range" id="warpSigma" min="0.01" max="0.10" step="0.005" value="0.05">
+    </div>
+    <div class="ctl">
+      <label>Kecepatan maks v: <b id="warpVVal">1,5 c</b></label>
+      <input type="range" id="warpV" min="0.5" max="2.0" step="0.1" value="1.5">
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="k">Kontraksi maks (depan)</div><div class="v neg" id="warpContract">—</div></div>
+    <div class="stat"><div class="k">Ekspansi maks (belakang)</div><div class="v pos" id="warpExpand">—</div></div>
+    <div class="stat"><div class="k">Puncak |T00| (densitas energi)</div><div class="v neg" id="warpT00">—</div></div>
+    <div class="stat"><div class="k">Perkiraan energi total</div><div class="v" id="warpEnergy">—</div></div>
+    <div class="stat"><div class="k">Setara massa Bumi</div><div class="v" id="warpEarth">—</div></div>
+    <div class="stat"><div class="k">Tebal dinding (1/&sigma;)</div><div class="v" id="warpWall">—</div></div>
+  </div>
+  <canvas id="warpShapeChart" width="860" height="240"></canvas>
+  <canvas id="warpThetaChart" width="860" height="240"></canvas>
+  <div class="formula">
+    <b>Rumus yang dipakai (sama seperti <code>warp_drive_sim.py</code>):</b><br>
+    f(r<sub>s</sub>) = [tanh(&sigma;(r<sub>s</sub>+R)) − tanh(&sigma;(r<sub>s</sub>−R))] / [2·tanh(&sigma;R)] &nbsp;·&nbsp;
+    &theta; = v<sub>s</sub> · df/dr<sub>s</sub> · (x−x<sub>s</sub>)/r<sub>s</sub><br>
+    T00 = −(c² / 8&pi;G) · (v<sub>s</sub>²/4) · (df/dr<sub>s</sub>)² · (y²+z²)/r<sub>s</sub>², dihitung di y = R/2 ·
+    Volume dinding ≈ 4&pi;R²/&sigma; · Energi total = |T00| × volume dinding.<br>
+    c = 299.792.458 m/s · G = 6,67430×10<sup>−11</sup> · Tanda minus = butuh energi <b>negatif</b> —
+    tidak ada material seperti itu yang diketahui ada.
+  </div>
+</section>
+
+<!-- ================= PANEL 2: FORCE MULTIPLIER ================= -->
+<section class="panel" id="fm">
+  <h2>2 · Force Multiplier — Pemetaan AI Kota</h2>
+  <p class="desc">Kota sintetis 12 sistem. AI menaikkan efisiensi tiap sistem, dan karena
+     sistem-sistem itu terhubung, efeknya berlipat lewat sinergi jaringan.</p>
+  <div class="controls">
+    <div class="ctl">
+      <label>Tingkat adopsi AI: <b id="fmAval">100%</b></label>
+      <input type="range" id="fmAdopt" min="0" max="100" step="5" value="100">
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="k">Force Multiplier</div><div class="v pos" id="fmMult">—</div></div>
+    <div class="stat"><div class="k">Efek langsung</div><div class="v" id="fmDirect">—</div></div>
+    <div class="stat"><div class="k">Sinergi jaringan</div><div class="v" id="fmSynergy">—</div></div>
+    <div class="stat"><div class="k">Output kota</div><div class="v" id="fmOutput">—</div></div>
+    <div class="stat"><div class="k">Kerugian inefisiensi</div><div class="v" id="fmLoss">—</div></div>
+    <div class="stat"><div class="k">Kerugian yang dihemat</div><div class="v pos" id="fmSaved">—</div></div>
+  </div>
+  <canvas id="fmChart" width="860" height="260"></canvas>
+  <table>
+    <thead><tr><th>5 sistem paling boros</th><th class="num">Efisiensi awal</th><th class="num">Rugi awal /hari</th><th class="num">Rugi sekarang /hari</th></tr></thead>
+    <tbody id="fmTable"></tbody>
+  </table>
+  <div class="formula">
+    <b>Rumus yang dipakai (sama seperti <code>force_multiplier.py</code>):</b><br>
+    e′(a) = e + (0,95 − e) × 0,65 × a &nbsp;·&nbsp; S(a) = 1 + 0,9·a² &nbsp;·&nbsp;
+    Multiplier(a) = (Output<sub>langsung</sub>(a) / Output<sub>awal</sub>) × S(a)<br>
+    Output = &Sigma; beban × efisiensi · Kerugian = beban × (1 − efisiensi) ·
+    0,65 dan 0,9 adalah <b>asumsi</b> model ini — ubah angkanya, hasilnya ikut berubah.
+  </div>
+</section>
+
+<!-- ================= PANEL 3: PERADABAN ================= -->
+<section class="panel" id="civ">
+  <h2>3 · Peta Peradaban &amp; Ancaman 20 Tahun</h2>
+  <p class="desc">Skenario 2026–2046 dengan kurva adopsi logistik (S-curve) untuk 6 domain.
+     Ini skenario, bukan ramalan — ubah asumsi, hasilnya berubah.</p>
+  <div class="controls">
+    <div class="ctl">
+      <label>Skenario</label>
+      <div class="seg" id="civSeg">
+        <button data-sc="Pesimis">Pesimis</button>
+        <button data-sc="Baseline" class="on">Baseline</button>
+        <button data-sc="Optimis">Optimis</button>
+      </div>
+    </div>
+    <div class="ctl">
+      <label>Tahun: <b id="civYearVal">2046</b></label>
+      <input type="range" id="civYear" min="2026" max="2046" step="1" value="2046">
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="k">Indeks Peradaban</div><div class="v" id="civIndex">—</div></div>
+    <div class="stat"><div class="k">Domain tumbuh tercepat</div><div class="v" id="civFastest">—</div></div>
+    <div class="stat"><div class="k">Ancaman tertinggi</div><div class="v neg" id="civTop1">—</div></div>
+    <div class="stat"><div class="k">Ancaman ke-2</div><div class="v" id="civTop2">—</div></div>
+    <div class="stat"><div class="k">Ancaman ke-3</div><div class="v" id="civTop3">—</div></div>
+  </div>
+  <canvas id="civIndexChart" width="860" height="240"></canvas>
+  <canvas id="civDomainChart" width="860" height="240"></canvas>
+  <table>
+    <thead><tr><th>Ancaman (Baseline)</th><th class="num">Skor 0–10</th></tr></thead>
+    <tbody id="civTable"></tbody>
+  </table>
+  <div class="formula">
+    <b>Rumus yang dipakai (sama seperti <code>peradaban_20_tahun.py</code>):</b><br>
+    A(t) = 1 / (1 + exp(−r·(t − t<sub>mid</sub>))) &nbsp;·&nbsp;
+    Indeks = rata-rata terbobot 6 domain × 100 &nbsp;·&nbsp;
+    Risiko = Probabilitas × Dampak (skala 0–10)<br>
+    Skenario hanya menggeser t<sub>mid</sub> ±4 tahun (Pesimis +4, Optimis −4) ·
+    Probabilitas ancaman berubah mengikuti adopsi domain pemicunya.
+  </div>
+</section>
+
+<div class="note"><b>Catatan jujur:</b> semua angka di demo ini berasal dari model contoh
+dengan asumsi transparan di atas. Warp drive butuh energi negatif yang tidak diketahui
+ada; Force Multiplier dan peta peradaban memakai data sintetis, bukan data kota atau
+negara nyata. Demo ini hanya berjalan kalau kamu membukanya — tidak ada yang diunduh
+atau dikirim ke mana pun.</div>
+
+<footer>
+  HAICK — Demo Interaktif · 3 panel: Warp Drive Alcubierre · Force Multiplier · Peradaban 20 Tahun ·
+  Rumus sama seperti script Python di folder <code>simulations/</code> · Lisensi MIT.
+</footer>
+</div>
+<script>
+/* ================= KONSTANTA & FUNGSI MURNI =================
+   Fungsi-fungsi di bawah ini tidak menyentuh DOM, jadi bisa diuji
+   langsung (mis. lewat Node) dan hasilnya harus sama dengan script Python. */
+var C = 299792458.0, G = 6.67430e-11;
+var EARTH_MASS = 5.972e24, SUN_MASS = 1.989e30;
+
+function tanh(x){ return Math.tanh(x); }
+function fmtE(x, d){ if (x === 0) return "0"; var e = x.toExponential(d == null ? 3 : d); return e.replace("e", " × 10^"); }
+function fmtID(x, d){ return x.toLocaleString("id-ID", {minimumFractionDigits: d||0, maximumFractionDigits: d||0}); }
+
+/* ---------- Warp Drive (sama seperti warp_drive_sim.py) ---------- */
+function warpShape(r, R, sig){
+  var denom = 2 * tanh(sig * R);
+  return (tanh(sig * (r + R)) - tanh(sig * (r - R))) / denom;
+}
+function warpDShape(r, R, sig){
+  var denom = 2 * tanh(sig * R);
+  var t1 = tanh(sig * (r + R)), t2 = tanh(sig * (r - R));
+  return sig * ((1 - t1*t1) - (1 - t2*t2)) / denom;
+}
+function warpPeaks(R, sig, vC){
+  var v = vC * C, thMin = Infinity, thMax = -Infinity, xMin = 0, xMax = 0;
+  var N = 2000;
+  for (var i = 0; i < N; i++){
+    var x = -250 + 500 * i / (N - 1);
+    var r = Math.abs(x); if (r < 1e-9) r = 1e-9;
+    var th = v * warpDShape(r, R, sig) * (x / r);
+    if (th < thMin){ thMin = th; xMin = x; }
+    if (th > thMax){ thMax = th; xMax = x; }
+  }
+  return { contract: thMin, expand: thMax, xContract: xMin, xExpand: xMax };
+}
+function warpEnergy(R, sig, vC){
+  var v = vC * C, y = R / 2, best = 0, N = 2000;
+  for (var i = 0; i < N; i++){
+    var r = 1 + 249 * i / (N - 1);
+    var df = warpDShape(r, R, sig);
+    var geom = (y*y) / (r*r);
+    var t00 = -(C*C / (8 * Math.PI * G)) * (1.0/4.0) * df*df * geom; /* v = 1 m/s */
+    if (t00 < best) best = t00;
+  }
+  var t00peak = best * v * v;                 /* |T00| ~ v^2 */
+  var wallVol = 4 * Math.PI * R * R / sig;    /* volume dinding */
+  var eTotal = Math.abs(t00peak) * wallVol;
+  return { t00: Math.abs(t00peak), energy: eTotal,
+           earthMasses: eTotal / (C*C) / EARTH_MASS,
+           sunMasses: eTotal / (C*C) / SUN_MASS };
+}
+function warpCalc(R, sig, vC){
+  var p = warpPeaks(R, sig, vC), e = warpEnergy(R, sig, vC);
+  return { R:R, sigma:sig, vC:vC, contract:p.contract, expand:p.expand,
+           xContract:p.xContract, xExpand:p.xExpand,
+           t00:e.t00, energy:e.energy, earthMasses:e.earthMasses,
+           sunMasses:e.sunMasses, wallThick: 1/sig };
+}
+
+/* ---------- Force Multiplier (sama seperti force_multiplier.py) ---------- */
+var FM_SYSTEMS = [
+  ["Energi",0.62,100],["Air",0.71,80],["Transport",0.48,90],["Kesehatan",0.58,85],
+  ["Pendidikan",0.66,70],["Komunikasi",0.78,75],["Pangan",0.55,80],["Limbah",0.45,60],
+  ["Keamanan",0.69,65],["Ekonomi",0.60,95],["Data",0.82,70],["Pemerintahan",0.52,60]
+];
+function fmEff(e, a){ return e + (0.95 - e) * 0.65 * a; }
+function fmCalc(a){
+  var out0 = 0, outA = 0, loss0 = 0, lossA = 0, rows = [];
+  for (var i = 0; i < FM_SYSTEMS.length; i++){
+    var s = FM_SYSTEMS[i], e0 = s[1], b = s[2], e1 = fmEff(e0, a);
+    out0 += b * e0; outA += b * e1;
+    loss0 += b * (1 - e0); lossA += b * (1 - e1);
+    rows.push({ name:s[0], eff0:e0, loss0:b*(1-e0), loss1:b*(1-e1) });
+  }
+  var direct = outA / out0, syn = 1 + 0.9 * a * a;
+  rows.sort(function(x,y){ return y.loss0 - x.loss0; });
+  return { a:a, multiplier: direct * syn, direct:direct, synergy:syn,
+           out0:out0, outA:outA * syn, loss0:loss0, lossA:lossA,
+           saved: loss0 - lossA, savedPct: 100*(loss0-lossA)/loss0, worst: rows.slice(0,5) };
+}
+
+/* ---------- Peradaban 20 Tahun (sama seperti peradaban_20_tahun.py) ---------- */
+var CIV_DOMAINS = [
+  ["AI / Komputasi",0.25,0.35,2032],["Energi",0.20,0.22,2036],
+  ["Transport / Antariksa",0.15,0.25,2038],["Biotek / Kesehatan",0.15,0.27,2035],
+  ["Material / Manufaktur",0.15,0.20,2037],["Tata Kelola / Keamanan",0.10,0.15,2040]
+];
+var CIV_SHIFTS = { "Pesimis": 4, "Baseline": 0, "Optimis": -4 };
+var CIV_THREATS = [
+  ["Kesenjangan teknologi",0.55,8,0,0.40],
+  ["Ketergantungan energi",0.60,7,1,-0.30],
+  ["Disinformasi AI",0.48,9,0,0.50],
+  ["Kerentanan infrastruktur",0.45,8,2,0.30],
+  ["Ketimpangan akses",0.58,7,0,0.35],
+  ["Risiko tata kelola",0.62,8,5,-0.50]
+];
+function civLogistic(t, r, mid){ return 1 / (1 + Math.exp(-r * (t - mid))); }
+function civAdoption(scenario, year){
+  var shift = CIV_SHIFTS[scenario];
+  return CIV_DOMAINS.map(function(d){ return civLogistic(year, d[2], d[3] + shift); });
+}
+function civIndex(scenario, year){
+  var ad = civAdoption(scenario, year), s = 0;
+  for (var i = 0; i < CIV_DOMAINS.length; i++) s += CIV_DOMAINS[i][1] * ad[i];
+  return s * 100;
+}
+function civThreats(year){
+  /* Ancaman memakai adopsi Baseline, seperti script Python. */
+  var base = civAdoption("Baseline", year), base26 = civAdoption("Baseline", 2026);
+  var out = CIV_THREATS.map(function(t){
+    var p = t[1] + t[4] * (base[t[3]] - base26[t[3]]);
+    p = Math.max(0.05, Math.min(0.95, p));
+    return { name:t[0], score: p * t[2] };
+  });
+  out.sort(function(a,b){ return b.score - a.score; });
+  return out;
+}
+function civCalc(scenario, year){
+  var ad = civAdoption(scenario, year);
+  var growth = CIV_DOMAINS.map(function(d,i){
+    return { name:d[0], a0: civLogistic(2026, d[2], d[3] + CIV_SHIFTS[scenario]),
+             a1: civLogistic(2046, d[2], d[3] + CIV_SHIFTS[scenario]), now: ad[i] };
+  });
+  var fastest = growth.slice().sort(function(a,b){ return (b.a1-b.a0)-(a.a1-a.a0); })[0];
+  return { scenario:scenario, year:year, index: civIndex(scenario, year),
+           domains: growth, fastest: fastest, threats: civThreats(year) };
+}
+
+/* ================= GAMBAR (canvas 2D, tanpa library) ================= */
+function setupCanvas(id){
+  var cv = document.getElementById(id), ctx = cv.getContext("2d");
+  var W = cv.width, H = cv.height, pad = { l:64, r:16, t:14, b:30 };
+  ctx.clearRect(0, 0, W, H);
+  ctx.font = "12px system-ui, sans-serif";
+  return { cv:cv, ctx:ctx, W:W, H:H, pad:pad,
+           iw: W - pad.l - pad.r, ih: H - pad.t - pad.b };
+}
+function axes(g, xmin, xmax, ymin, ymax, xlab, ylab, yticks){
+  var c = g.ctx;
+  c.strokeStyle = "#22304d"; c.fillStyle = "#9fb0c7"; c.lineWidth = 1;
+  c.beginPath(); c.moveTo(g.pad.l, g.pad.t); c.lineTo(g.pad.l, g.pad.t + g.ih);
+  c.lineTo(g.pad.l + g.iw, g.pad.t + g.ih); c.stroke();
+  c.textAlign = "center";
+  c.fillText(xlab, g.pad.l + g.iw/2, g.H - 6);
+  c.save(); c.translate(12, g.pad.t + g.ih/2); c.rotate(-Math.PI/2);
+  c.fillText(ylab, 0, 0); c.restore();
+  c.textAlign = "right";
+  (yticks || [ymin, (ymin+ymax)/2, ymax]).forEach(function(v){
+    var y = g.pad.t + g.ih - (v - ymin)/(ymax - ymin) * g.ih;
+    c.fillText(String(v), g.pad.l - 6, y + 4);
+    c.strokeStyle = "#16233c"; c.beginPath(); c.moveTo(g.pad.l, y); c.lineTo(g.pad.l + g.iw, y); c.stroke();
+    c.strokeStyle = "#22304d";
+  });
+  c.textAlign = "center";
+  c.fillText(String(xmin), g.pad.l, g.pad.t + g.ih + 16);
+  c.fillText(String(xmax), g.pad.l + g.iw, g.pad.t + g.ih + 16);
+}
+function line(g, pts, color, width){
+  var c = g.ctx;
+  c.strokeStyle = color; c.lineWidth = width || 2; c.beginPath();
+  pts.forEach(function(p, i){
+    var x = g.pad.l + p[0] * g.iw, y = g.pad.t + g.ih - p[1] * g.ih;
+    if (i === 0) c.moveTo(x, y); else c.lineTo(x, y);
+  });
+  c.stroke(); c.lineWidth = 1;
+}
+function drawWarp(R, sig, vC){
+  var r = warpCalc(R, sig, vC);
+  /* Grafik 1: f(r_s) */
+  var g1 = setupCanvas("warpShapeChart"), pts = [];
+  for (var i = 0; i <= 100; i++){ var x = 250 * i / 100; pts.push([x/250, warpShape(x, R, sig)]); }
+  axes(g1, 0, 250, 0, 1, "r_s (m)", "f(r_s)", [0, 0.5, 1]);
+  line(g1, pts, "#22d3ee", 2.5);
+  /* Grafik 2: theta(x) */
+  var g2 = setupCanvas("warpThetaChart"), tp = [], mn = Infinity, mx = -Infinity;
+  for (var j = 0; j <= 200; j++){
+    var x2 = -250 + 500 * j / 200, rr = Math.abs(x2) || 1e-9;
+    var th = vC * C * warpDShape(rr, R, sig) * (x2 / rr);
+    if (th < mn) mn = th; if (th > mx) mx = th;
+    tp.push([ (x2 + 250) / 500, 0 ]); tp[tp.length-1][1] = th;
+  }
+  var span = Math.max(Math.abs(mn), Math.abs(mx)) * 1.1;
+  axes(g2, -250, 250, -span, span, "x - x_s (m)  |  kanan = depan", "theta (1/detik)",
+       [-span, 0, span].map(function(v){ return v.toExponential(1); }));
+  var norm = tp.map(function(p){ return [p[0], (p[1] + span) / (2 * span)]; });
+  line(g2, norm, "#fbbf24", 2);
+  var c2 = g2.ctx;
+  c2.strokeStyle = "#22304d"; c2.beginPath();
+  var y0 = g2.pad.t + g2.ih / 2; c2.moveTo(g2.pad.l, y0); c2.lineTo(g2.pad.l + g2.iw, y0); c2.stroke();
+  c2.fillStyle = "#9fb0c7"; c2.textAlign = "left";
+  c2.fillText("Kontraksi maks " + r.contract.toExponential(2) + " /detik di x ≈ " + Math.round(r.xContract) + " m",
+              g2.pad.l + 8, g2.pad.t + 16);
+  return r;
+}
+function drawFM(a){
+  var r = fmCalc(a);
+  var g = setupCanvas("fmChart"), pts = [];
+  for (var i = 0; i <= 20; i++){ var x = i / 20; pts.push([x, fmCalc(x).multiplier / 2.8]); }
+  axes(g, 0, 100, 0, 2.8, "Adopsi AI (%)", "Force Multiplier (x)", [0, 1, 2, 2.8]);
+  line(g, pts, "#34d399", 2.5);
+  var c = g.ctx, mx = g.pad.l + a * g.iw, my = g.pad.t + g.ih - (r.multiplier / 2.8) * g.ih;
+  c.fillStyle = "#fbbf24"; c.beginPath(); c.arc(mx, my, 5, 0, 2 * Math.PI); c.fill();
+  c.fillStyle = "#e8eef7"; c.textAlign = "left";
+  c.fillText("Kamu di sini: " + r.multiplier.toFixed(2) + "x pada " + Math.round(a*100) + "%",
+             Math.min(mx + 10, g.pad.l + g.iw - 190), Math.max(my - 12, g.pad.t + 12));
+  return r;
+}
+function drawCiv(scenario, year){
+  var r = civCalc(scenario, year);
+  /* Grafik 1: indeks 3 skenario 2026-2046 */
+  var g1 = setupCanvas("civIndexChart");
+  axes(g1, 2026, 2046, 0, 105, "Tahun", "Indeks Peradaban (0-100)", [0, 50, 100]);
+  var colors = { "Pesimis":"#f87171", "Baseline":"#22d3ee", "Optimis":"#34d399" };
+  ["Pesimis","Baseline","Optimis"].forEach(function(sc){
+    var pts = [];
+    for (var t = 2026; t <= 2046; t++) pts.push([ (t-2026)/20, civIndex(sc, t)/105 ]);
+    line(g1, pts, colors[sc], sc === scenario ? 3 : 1.5);
+  });
+  var c1 = g1.ctx;
+  var mx = g1.pad.l + ((year-2026)/20) * g1.iw, my = g1.pad.t + g1.ih - (r.index/105) * g1.ih;
+  c1.fillStyle = "#fbbf24"; c1.beginPath(); c1.arc(mx, my, 5, 0, 2*Math.PI); c1.fill();
+  c1.fillStyle = "#e8eef7"; c1.textAlign = "left";
+  c1.fillText(scenario + " " + year + ": " + r.index.toFixed(1),
+              Math.min(mx + 10, g1.pad.l + g1.iw - 150), Math.max(my - 12, g1.pad.t + 12));
+  /* Grafik 2: batang adopsi 6 domain */
+  var g2 = setupCanvas("civDomainChart"), c2 = g2.ctx;
+  c2.clearRect(0, 0, g2.W, g2.H);
+  c2.font = "12px system-ui, sans-serif"; c2.fillStyle = "#9fb0c7";
+  c2.textAlign = "left"; c2.fillText("Adopsi per domain — " + scenario + " " + year, g2.pad.l, 16);
+  var bh = (g2.ih - 10) / 6;
+  r.domains.forEach(function(d, i){
+    var y = g2.pad.t + 8 + i * bh, bw = d.now * g2.iw;
+    c2.fillStyle = "#22d3ee"; c2.fillRect(g2.pad.l, y, bw, bh - 8);
+    c2.fillStyle = "#e8eef7";
+    c2.fillText(d.name + " — " + (d.now*100).toFixed(0) + "%", g2.pad.l + 6, y + (bh-8)/2 + 4);
+  });
+  return r;
+}
+
+/* ================= WIRING DOM ================= */
+if (typeof document !== "undefined"){
+  function $(id){ return document.getElementById(id); }
+  function idr(x){ return x.toLocaleString("id-ID"); }
+
+  function updateWarp(){
+    var R = parseFloat($("warpR").value), sig = parseFloat($("warpSigma").value),
+        vC = parseFloat($("warpV").value);
+    $("warpRVal").textContent = R + " m";
+    $("warpSigmaVal").textContent = String(sig).replace(".", ",") + " /m";
+    $("warpVVal").textContent = String(vC).replace(".", ",") + " c";
+    var r = drawWarp(R, sig, vC);
+    $("warpContract").textContent = r.contract.toExponential(3) + " /detik";
+    $("warpExpand").textContent = "+" + r.expand.toExponential(3) + " /detik";
+    $("warpT00").textContent = fmtE(r.t00) + " J/m³";
+    $("warpEnergy").innerHTML = fmtE(r.energy) + " J";
+    $("warpEarth").textContent = fmtID(Math.round(r.earthMasses)) + " massa Bumi";
+    $("warpWall").textContent = r.wallThick.toFixed(0) + " m";
+  }
+  function updateFM(){
+    var a = parseFloat($("fmAdopt").value) / 100;
+    $("fmAval").textContent = $("fmAdopt").value + "%";
+    var r = drawFM(a);
+    $("fmMult").textContent = r.multiplier.toFixed(2) + "x";
+    $("fmDirect").textContent = r.direct.toFixed(2) + "x";
+    $("fmSynergy").textContent = r.synergy.toFixed(2) + "x";
+    $("fmOutput").innerHTML = fmtID(Math.round(r.outA)) + " <small>satuan/hari (awal " + fmtID(Math.round(r.out0)) + ")</small>";
+    $("fmLoss").innerHTML = fmtID(Math.round(r.lossA)) + " <small>/hari (awal " + fmtID(Math.round(r.loss0)) + ")</small>";
+    $("fmSaved").textContent = fmtID(Math.round(r.saved)) + " /hari (" + r.savedPct.toFixed(1).replace(".", ",") + "%)";
+    $("fmTable").innerHTML = r.worst.map(function(w){
+      return "<tr><td>" + w.name + "</td><td class='num'>" + w.eff0.toFixed(2) + "</td><td class='num'>" +
+        w.loss0.toFixed(1) + "</td><td class='num'>" + w.loss1.toFixed(1) + "</td></tr>";
+    }).join("");
+  }
+  var civScenario = "Baseline";
+  function updateCiv(){
+    var year = parseInt($("civYear").value, 10);
+    $("civYearVal").textContent = year;
+    var r = drawCiv(civScenario, year);
+    $("civIndex").textContent = r.index.toFixed(1) + " / 100";
+    $("civFastest").textContent = r.fastest.name;
+    $("civTop1").textContent = r.threats[0].name + " " + r.threats[0].score.toFixed(1);
+    $("civTop2").textContent = r.threats[1].name + " " + r.threats[1].score.toFixed(1);
+    $("civTop3").textContent = r.threats[2].name + " " + r.threats[2].score.toFixed(1);
+    $("civTable").innerHTML = r.threats.map(function(t){
+      return "<tr><td>" + t.name + "</td><td class='num'>" + t.score.toFixed(1) + "</td></tr>";
+    }).join("");
+  }
+  ["warpR","warpSigma","warpV"].forEach(function(id){ $(id).addEventListener("input", updateWarp); });
+  $("fmAdopt").addEventListener("input", updateFM);
+  $("civYear").addEventListener("input", updateCiv);
+  Array.prototype.forEach.call(document.querySelectorAll("#civSeg button"), function(btn){
+    btn.addEventListener("click", function(){
+      civScenario = btn.getAttribute("data-sc");
+      Array.prototype.forEach.call(document.querySelectorAll("#civSeg button"), function(b){
+        b.classList.toggle("on", b === btn);
+      });
+      updateCiv();
+    });
+  });
+  updateWarp(); updateFM(); updateCiv();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+{
+  "reference_checks": [
+    {
+      "simulasi": "warp",
+      "cek": "Kontraksi depan / Front contraction (/detik)",
+      "aktual": -11240000.0,
+      "referensi": -11240000.0,
+      "lolos": true,
+      "poin": 10
+    },
+    {
+      "simulasi": "warp",
+      "cek": "Energi total / Total energy (Joule)",
+      "aktual": 1.086e+45,
+      "referensi": 1.086e+45,
+      "lolos": true,
+      "poin": 10
+    },
+    {
+      "simulasi": "force-multiplier",
+      "cek": "Multiplier adopsi 100% / Multiplier at 100% adoption",
+      "aktual": 2.55,
+      "referensi": 2.55,
+      "lolos": true,
+      "poin": 20
+    },
+    {
+      "simulasi": "perakitan-mundur",
+      "cek": "Energi total / Total energy (MJ)",
+      "aktual": 162.0,
+      "referensi": 162.0,
+      "lolos": true,
+      "poin": 10
+    },
+    {
+      "simulasi": "perakitan-mundur",
+      "cek": "Recovery massa / Mass recovery (%)",
+      "aktual": 92.0,
+      "referensi": 92.0,
+      "lolos": true,
+      "poin": 10
+    },
+    {
+      "simulasi": "peradaban-20-tahun",
+      "cek": "Indeks Baseline 2046 / Baseline index 2046",
+      "aktual": 90.3,
+      "referensi": 90.3,
+      "lolos": true,
+      "poin": 20
+    },
+    {
+      "simulasi": "tata-kelola",
+      "cek": "Indeks sebelum / Index before",
+      "aktual": 57.8,
+      "referensi": 57.8,
+      "lolos": true,
+      "poin": 10
+    },
+    {
+      "simulasi": "tata-kelola",
+      "cek": "Indeks sesudah / Index after",
+      "aktual": 75.1,
+      "referensi": 75.1,
+      "lolos": true,
+      "poin": 10
+    }
+  ],
+  "skor_total": 100,
+  "semua_cek_lolos": true,
+  "contoh_tantangan": {
+    "warp": {
+      "optimum": {
+        "feasible": true,
+        "R": 20.0,
+        "sigma": 0.07999999999999999,
+        "theta": -19387483.077523854,
+        "energy": 1.0081278390842083e+44,
+        "skor": 100.0
+      },
+      "dasar": {
+        "feasible": true,
+        "R": 100.0,
+        "sigma": 0.05,
+        "theta": -11243079.654915834,
+        "energy": 1.085875018853583e+45,
+        "skor": 0.0
+      },
+      "E_baseline": 1.085875018853583e+45,
+      "E_optimum": 1.0081278390842083e+44
+    },
+    "force-multiplier": {
+      "optimum": {
+        "feasible": true,
+        "alokasi": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0
+        ],
+        "multiplier": 1.0813234945936878,
+        "langsung": 1.066328253528444,
+        "sinergi": 1.0140625,
+        "skor": 100.0
+      },
+      "dasar": {
+        "feasible": true,
+        "alokasi": [
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125
+        ],
+        "multiplier": 1.0577307804314766,
+        "langsung": 1.0430627110572341,
+        "sinergi": 1.0140625,
+        "skor": 70.98905515547972
+      },
+      "multiplier_optimum": 1.0813234945936878
+    },
+    "tata-kelola": {
+      "optimum": {
+        "feasible": true,
+        "alokasi": [
+          0.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "indeks": 71.675,
+        "skor_pilar": [
+          52.0,
+          84.95,
+          90.75,
+          59.0
+        ],
+        "skor": 100.0
+      },
+      "dasar": {
+        "feasible": true,
+        "alokasi": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "indeks": 71.0875,
+        "skor_pilar": [
+          65.2,
+          70.975,
+          76.875,
+          71.3
+        ],
+        "skor": 95.78096947935373
+      },
+      "indeks_optimum": 71.675
+    }
+  },
+  "contoh_ok": true
+}

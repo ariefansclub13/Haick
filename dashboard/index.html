@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAICK — Dashboard Simulasi</title>
+<style>
+  :root { --bg:#0e1116; --card:#171c25; --card2:#1e2531; --text:#e8ecf1; --muted:#9aa7b8; --accent:#4da3ff; --line:#2a3342; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; line-height:1.6; }
+  header { padding:48px 24px 32px; text-align:center; border-bottom:1px solid var(--line); }
+  header h1 { font-size:2.2rem; letter-spacing:.06em; }
+  header h1 span { color:var(--accent); }
+  header p { color:var(--muted); max-width:720px; margin:12px auto 0; }
+  nav { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; padding:20px 24px; position:sticky; top:0; background:rgba(14,17,22,.95); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); z-index:10; }
+  nav a { color:var(--text); text-decoration:none; background:var(--card); border:1px solid var(--line); padding:8px 14px; border-radius:999px; font-size:.9rem; }
+  nav a:hover { border-color:var(--accent); color:var(--accent); }
+  main { max-width:1080px; margin:0 auto; padding:32px 24px 48px; }
+  .kpi { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin-bottom:40px; }
+  .kpi div { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; text-align:center; }
+  .kpi b { display:block; font-size:1.6rem; color:var(--accent); }
+  .kpi span { font-size:.85rem; color:var(--muted); }
+  section { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:28px; margin-bottom:32px; }
+  section h2 { font-size:1.4rem; margin-bottom:4px; }
+  section h2 .num { color:var(--accent); margin-right:8px; }
+  section .desc { color:var(--muted); margin-bottom:18px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:20px; }
+  .stats div { background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:14px; }
+  .stats b { display:block; font-size:1.25rem; color:var(--accent); }
+  .stats span { font-size:.85rem; color:var(--muted); }
+  .plots { display:grid; grid-template-columns:1fr; gap:18px; }
+  figure { background:#0b0e13; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  figure img { width:100%; display:block; }
+  figcaption { padding:12px 16px; font-size:.9rem; color:var(--muted); }
+  .links { margin-top:18px; font-size:.9rem; }
+  .links a { color:var(--accent); text-decoration:none; margin-right:18px; }
+  .links a:hover { text-decoration:underline; }
+  footer { max-width:1080px; margin:0 auto; padding:0 24px 48px; color:var(--muted); font-size:.9rem; text-align:center; }
+  @media (max-width:600px) { header h1 { font-size:1.6rem; } section { padding:20px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>HAICK <span>— Dashboard Simulasi</span></h1>
+  <p>Lima simulasi dalam satu tempat: warp drive, force multiplier, perakitan mundur, peta peradaban 20 tahun, dan rekayasa ulang tata kelola. Semua angka di bawah ini berasal dari script Python yang bisa dijalankan ulang.</p>
+</header>
+<nav>
+  <a href="#tahap1">1 · Warp Drive</a>
+  <a href="#tahap2">2 · Force Multiplier</a>
+  <a href="#tahap3">3 · Perakitan Mundur</a>
+  <a href="#tahap4">4 · Peradaban 20 Tahun</a>
+  <a href="#tahap5">5 · Tata Kelola</a>
+</nav>
+<main>
+  <div class="kpi">
+    <div><b>5</b><span>Tahap simulasi</span></div>
+    <div><b>15</b><span>Grafik hasil</span></div>
+    <div><b>1,5c</b><span>Kecepatan maks bubble warp</span></div>
+    <div><b>2,55x</b><span>Force multiplier di adopsi 100%</span></div>
+    <div><b>90,3</b><span>Indeks peradaban 2046 (Baseline)</span></div>
+    <div><b>75,1</b><span>Indeks tata kelola sesudah</span></div>
+  </div>
+
+  <section id="tahap1">
+    <h2><span class="num">01</span>Warp Drive Alcubierre</h2>
+    <p class="desc">Simulasi metrik Alcubierre 1994: gelembung warp yang mengontraksi ruang di depan dan mengekspansi ruang di belakang, sehingga pusat gelembung bergerak efektif lebih cepat dari cahaya.</p>
+    <div class="stats">
+      <div><b>1,5c</b><span>Kecepatan maks bubble (R = 100 m)</span></div>
+      <div><b>±1,124 × 10⁷ /dtk</b><span>Kontraksi depan / ekspansi belakang</span></div>
+      <div><b>1,086 × 10⁴⁵ J</b><span>Energi total, setara 2.023 massa Bumi (negatif)</span></div>
+    </div>
+    <div class="plots">
+      <figure><img src="assets/warp-01-fungsi-bentuk-bubble.png" alt="Fungsi bentuk bubble warp"><figcaption>Fungsi bentuk f(r<sub>s</sub>) untuk R = 50 / 100 / 150 m.</figcaption></figure>
+      <figure><img src="assets/warp-02-ekspansi-kontraksi.png" alt="Ekspansi dan kontraksi ruang"><figcaption>Kontraksi di depan bubble, ekspansi di belakang bubble.</figcaption></figure>
+      <figure><img src="assets/warp-03-kecepatan-dan-energi.png" alt="Kecepatan dan energi warp"><figcaption>Profil kecepatan dan kebutuhan energi terhadap waktu.</figcaption></figure>
+    </div>
+    <p class="links"><a href="../simulations/01-warp-drive/warp_drive_sim.py">Script: warp_drive_sim.py</a><a href="../simulations/01-warp-drive/README.md">Penjelasan lengkap</a></p>
+  </section>
+
+  <section id="tahap2">
+    <h2><span class="num">02</span>Force Multiplier</h2>
+    <p class="desc">Model kota sintetis 12 sistem. AI memetakan sistem yang paling tidak efisien, lalu mengintegrasikannya sehingga output naik non-linear lewat efek jaringan.</p>
+    <div class="stats">
+      <div><b>1,00x → 2,55x</b><span>Multiplier: tanpa AI ke adopsi 100%</span></div>
+      <div><b>1,44x</b><span>Multiplier di adopsi 50%</span></div>
+      <div><b>−56,4%</b><span>Kerugian inefisiensi: 352,6 → 153,6 per hari</span></div>
+    </div>
+    <div class="plots">
+      <figure><img src="assets/fm-01-peta-jaringan-kota.png" alt="Peta jaringan kota"><figcaption>Peta jaringan 12 sistem kota, sebelum vs sesudah AI 100%.</figcaption></figure>
+      <figure><img src="assets/fm-02-force-multiplier-vs-adopsi.png" alt="Force multiplier vs adopsi AI"><figcaption>Kurva multiplier terhadap tingkat adopsi AI 0–100%.</figcaption></figure>
+      <figure><img src="assets/fm-03-kerugian-inefisiensi.png" alt="Kerugian inefisiensi per sistem"><figcaption>Kerugian per sistem sebelum vs sesudah AI.</figcaption></figure>
+    </div>
+    <p class="links"><a href="../simulations/02-force-multiplier/force_multiplier.py">Script: force_multiplier.py</a><a href="../simulations/02-force-multiplier/README.md">Penjelasan lengkap</a></p>
+  </section>
+
+  <section id="tahap3">
+    <h2><span class="num">03</span>Perakitan Mundur</h2>
+    <p class="desc">Model pembalikan urutan proses: modul sensor navigasi drone dirakit maju 7 tahap dari bijih logam, lalu diurai kembali tahap demi tahap menjadi bahan mentah dan kode dasar.</p>
+    <div class="stats">
+      <div><b>12 kg → 2,4 kg</b><span>Bijih logam menjadi produk jadi (20%)</span></div>
+      <div><b>162 MJ</b><span>Energi total: maju 120 MJ + bongkar 42 MJ</span></div>
+      <div><b>92%</b><span>Massa dipulihkan saat dibongkar (2,208 kg)</span></div>
+    </div>
+    <div class="plots">
+      <figure><img src="assets/pm-01-timeline-tahap.png" alt="Timeline 7 tahap"><figcaption>Diagram 7 tahap maju vs mundur.</figcaption></figure>
+      <figure><img src="assets/pm-02-kompleksitas-massa.png" alt="Kompleksitas dan massa"><figcaption>Kompleksitas dan massa terakit terhadap waktu.</figcaption></figure>
+      <figure><img src="assets/pm-03-energi-entropi.png" alt="Energi dan entropi"><figcaption>Energi kumulatif dan entropi: entropi tetap naik, maju maupun mundur.</figcaption></figure>
+    </div>
+    <p class="links"><a href="../simulations/03-perakitan-mundur/perakitan_mundur.py">Script: perakitan_mundur.py</a><a href="../simulations/03-perakitan-mundur/README.md">Penjelasan lengkap</a></p>
+  </section>
+
+  <section id="tahap4">
+    <h2><span class="num">04</span>Peradaban &amp; Ancaman 20 Tahun</h2>
+    <p class="desc">Futurologi berbasis kurva logistik 2026–2046 untuk 6 domain peradaban, dengan 3 skenario dan pemetaan ancaman jangka panjang berdasarkan probabilitas × dampak.</p>
+    <div class="stats">
+      <div><b>9,2 → 90,3</b><span>Indeks peradaban Baseline 2026 → 2046</span></div>
+      <div><b>0,11 → 0,99</b><span>AI / Komputasi, domain tumbuh paling cepat</span></div>
+      <div><b>8,3</b><span>Ancaman tertinggi 2046: Disinformasi AI</span></div>
+    </div>
+    <div class="plots">
+      <figure><img src="assets/pb-01-adopsi-6-domain.png" alt="Adopsi 6 domain"><figcaption>Kurva adopsi 6 domain 2026–2046 (Baseline).</figcaption></figure>
+      <figure><img src="assets/pb-02-heatmap-risiko.png" alt="Heatmap risiko ancaman"><figcaption>Peta panas risiko 6 ancaman × 5 tahun.</figcaption></figure>
+      <figure><img src="assets/pb-03-indeks-3-skenario.png" alt="Indeks 3 skenario"><figcaption>Indeks peradaban gabungan: Pesimis, Baseline, Optimis.</figcaption></figure>
+    </div>
+    <p class="links"><a href="../simulations/04-peradaban-20-tahun/peradaban_20_tahun.py">Script: peradaban_20_tahun.py</a><a href="../simulations/04-peradaban-20-tahun/README.md">Penjelasan lengkap</a></p>
+  </section>
+
+  <section id="tahap5">
+    <h2><span class="num">05</span>Rekayasa Ulang Tata Kelola</h2>
+    <p class="desc">Rekayasa ulang 4 pilar — tata kelola, infrastruktur fisik, sintesis pengetahuan global, dan evolusi kognitif manusia — dengan perhitungan biaya dan risiko transisi yang transparan.</p>
+    <div class="stats">
+      <div><b>57,8 → 75,1</b><span>Indeks gabungan (+30%)</span></div>
+      <div><b>42 → 9 hari</b><span>Waktu keputusan (−78,6%)</span></div>
+      <div><b>−41,1%</b><span>Biaya birokrasi, transparansi 38 → 78</span></div>
+    </div>
+    <div class="plots">
+      <figure><img src="assets/tk-01-skor-4-pilar.png" alt="Skor 4 pilar"><figcaption>Skor 4 pilar sebelum vs sesudah.</figcaption></figure>
+      <figure><img src="assets/tk-02-kecepatan-dan-biaya.png" alt="Kecepatan dan biaya"><figcaption>Kecepatan keputusan dan biaya birokrasi sebelum vs sesudah.</figcaption></figure>
+      <figure><img src="assets/tk-03-roadmap-2026-2031.png" alt="Roadmap 2026-2031"><figcaption>Roadmap transisi 2026–2031.</figcaption></figure>
+    </div>
+    <p class="links"><a href="../simulations/05-tata-kelola/tata_kelola.py">Script: tata_kelola.py</a><a href="../simulations/05-tata-kelola/README.md">Penjelasan lengkap</a></p>
+  </section>
+</main>
+<footer>
+  <p>Catatan jujur: semua yang ada di dashboard ini adalah model simulasi dengan data contoh dan asumsi yang transparan di masing-masing script. Ini bukan bukti teknologi nyata bisa dibuat, bukan prediksi pasti masa depan, dan bukan rencana kebijakan nyata. Ubah asumsi di script, hasilnya ikut berubah — itulah gunanya model yang transparan.</p>
+  <p>HAICK — Dashboard Simulasi · 5 tahap · 15 grafik · Desember 2026</p>
+</footer>
+</body>
+</html>
